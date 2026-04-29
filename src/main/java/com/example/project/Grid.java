@@ -1,19 +1,33 @@
 package com.example.project;
+import java.util.function.BiConsumer;
 
 public class Grid {
-    // 1000x1000 grid (defaults to false/off)
     private boolean[][] lights = new boolean[1000][1000];
 
-    public void turnOn(int x1, int y1, int x2, int y2) {
+    // The single source of truth for "how to loop"
+    private void processRange(int x1, int y1, int x2, int y2, CoordinateAction action) {
         for (int i = x1; i <= x2; i++) {
             for (int j = y1; j <= y2; j++) {
-                lights[i][j] = true;
+                action.execute(i, j);
             }
         }
     }
 
+    public void turnOn(int x1, int y1, int x2, int y2) {
+        processRange(x1, y1, x2, y2, (x, y) -> lights[x][y] = true);
+    }
+
+    public void turnOff(int x1, int y1, int x2, int y2) {
+        processRange(x1, y1, x2, y2, (x, y) -> lights[x][y] = false);
+    }
+
+    public void toggle(int x1, int y1, int x2, int y2) {
+        processRange(x1, y1, x2, y2, (x, y) -> lights[x][y] = !lights[x][y]);
+    }
+
     public int countOnLights() {
         int count = 0;
+        // We could even use processRange here, but a standard loop is fine for counting
         for (int i = 0; i < 1000; i++) {
             for (int j = 0; j < 1000; j++) {
                 if (lights[i][j]) count++;
@@ -22,14 +36,9 @@ public class Grid {
         return count;
     }
 
-    public void toggle(int x1, int y1, int x2, int y2) {
-    for (int i = x1; i <= x2; i++) {
-        for (int j = y1; j <= y2; j++) {
-            // Flip the current state
-            lights[i][j] = !lights[i][j];
-        }
+    // A simple functional interface
+    @FunctionalInterface
+    interface CoordinateAction {
+        void execute(int x, int y);
     }
-}
-
-
 }
