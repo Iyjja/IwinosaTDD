@@ -6,6 +6,8 @@ public class Grid {
 
     // The single source of truth for "how to loop"
     private void processRange(int x1, int y1, int x2, int y2, CoordinateAction action) {
+        validateCoordinates(x1, y1, x2, y2);
+        
         for (int i = x1; i <= x2; i++) {
             for (int j = y1; j <= y2; j++) {
                 action.execute(i, j);
@@ -42,5 +44,13 @@ public class Grid {
         void execute(int x, int y);
     }
 
-    
+    private void validateCoordinates(int x1, int y1, int x2, int y2) {
+    if (x1 < 0 || x2 >= 1000 || y1 < 0 || y2 >= 1000) {
+        throw new IllegalArgumentException("Coordinates must be between 0 and 999");
+    }
+    if (x1 > x2 || y1 > y2) {
+        throw new IllegalArgumentException("Start coordinates cannot be greater than end coordinates");
+    }
+}
+
 }
