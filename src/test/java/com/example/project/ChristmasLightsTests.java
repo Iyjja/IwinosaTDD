@@ -25,6 +25,19 @@ class LightsTest {
 
         assertEquals(1, grid.countOnLights());
     }
+
+    @Test
+void testToggleSwitchesLightState() {
+    Grid grid = new Grid();
+    
+    // 1. Toggle it ON
+    grid.toggle(0, 0, 0, 0);
+    assertEquals(1, grid.countOnLights(), "Toggling an OFF light should turn it ON");
+
+    // 2. Toggle it OFF
+    grid.toggle(0, 0, 0, 0);
+    assertEquals(0, grid.countOnLights(), "Toggling an ON light should turn it OFF");
+}
 }
 
 
