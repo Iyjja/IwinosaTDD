@@ -52,6 +52,24 @@ class LightsTest {
         // 100 - 4 = 96
         assertEquals(96, grid.countOnLights());
     }
+
+    @Test
+void testLargeRange() {
+    Grid grid = new Grid();
+    // Turn on a 100x100 area (10,000 lights)
+    grid.turnOn(0, 0, 99, 99);
+    assertEquals(10000, grid.countOnLights());
+}
+
+@Test
+void testOutOfBoundsThrowsException() {
+    Grid grid = new Grid();
+    
+    // We expect an IllegalArgumentException when coordinates are too high
+    assertThrows(IllegalArgumentException.class, () -> {
+        grid.turnOn(0, 0, 1500, 0);
+    });
+}
 }
 
 
