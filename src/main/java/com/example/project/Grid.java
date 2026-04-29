@@ -21,4 +21,13 @@ public class Grid {
         }
         return count;
     }
+
+    public void toggle(int x1, int y1, int x2, int y2) {
+    for (int i = x1; i <= x2; i++) {
+        for (int j = y1; j <= y2; j++) {
+            // Flip the current state
+            lights[i][j] = !lights[i][j];
+        }
+    }
+}
 }
